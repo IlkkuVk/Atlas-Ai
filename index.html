@@ -165,6 +165,31 @@
     }
     .hero-copy > p { max-width: 600px; color: #bbc8db; font-size: 18px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 31px; }
+    .waitlist-form {
+      display: flex;
+      gap: 9px;
+      max-width: 560px;
+      margin-top: 24px;
+      padding: 7px;
+      border: 1px solid rgba(115,181,255,.28);
+      border-radius: 13px;
+      background: rgba(7,14,24,.78);
+      backdrop-filter: blur(12px);
+    }
+    .waitlist-form input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 11px 12px;
+      color: #fff;
+      background: transparent;
+      font: inherit;
+    }
+    .waitlist-form input::placeholder { color: #778aa3; }
+    .waitlist-form .button { border: 0; padding: 11px 16px; white-space: nowrap; cursor: pointer; }
+    .form-note { max-width: 560px; margin-top: 9px; color: #8295ad; font-size: 11px; line-height: 1.5; }
+    .form-status { max-width: 560px; min-height: 18px; margin-top: 7px; color: #ffd38b; font-size: 12px; }
     .hero-meta { display: flex; gap: 22px; margin-top: 34px; color: #98aac1; font-size: 12px; }
     .hero-meta span { display: flex; align-items: center; gap: 7px; }
     .hero-meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--blue-2); }
@@ -230,6 +255,41 @@
     .image-chip span { color: #9eb0c7; font-size: 12px; }
     .about-copy h2 { font-size: clamp(34px, 4vw, 46px); line-height: 1.15; margin: 14px 0 22px; letter-spacing: -.035em; }
     .about-copy p { color: var(--muted); margin-bottom: 15px; }
+    .developer-panel {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 22px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #101b2d, #09121f);
+    }
+    .developer-panel h2 { margin: 12px 0 16px; font-size: clamp(32px,4vw,44px); line-height: 1.12; }
+    .developer-panel p { color: var(--muted); margin-bottom: 13px; }
+    .developer-links { display: grid; gap: 11px; align-content: start; }
+    .profile-link, .contact-placeholder {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(5,9,18,.55);
+    }
+    .profile-link strong, .contact-placeholder strong { display: block; margin-bottom: 3px; font-size: 13px; }
+    .profile-link span, .contact-placeholder span { color: #8295ad; font-size: 12px; }
+    .profile-link:hover { border-color: rgba(115,181,255,.45); }
+    .community-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 30px;
+      align-items: center;
+      padding: 38px;
+      border: 1px solid rgba(57,140,255,.28);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #10284a, #0a1423);
+    }
+    .community-panel h2 { margin: 12px 0; font-size: clamp(32px,4vw,44px); line-height: 1.12; }
+    .community-panel p { color: var(--muted); max-width: 650px; }
+    .community-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .community-note { margin-top: 14px; color: #8295ad; font-size: 12px; }
     .check-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
     .check-row span { display: flex; align-items: center; gap: 9px; color: #ccd7e6; font-size: 13px; }
     .check-row i { color: var(--green); font-style: normal; }
@@ -338,6 +398,7 @@
       .hero-copy { text-align: center; }
       .hero-copy > p { margin-inline: auto; }
       .hero-actions, .hero-meta { justify-content: center; }
+      .hero .waitlist-form, .hero .form-note, .hero .form-status { margin-inline: auto; }
       .app-stage { max-width: 620px; margin: 15px auto 0; }
       .about-grid { grid-template-columns: 1fr; }
       .cards { grid-template-columns: repeat(2,1fr); }
@@ -377,6 +438,9 @@
       .prompt-card:nth-child(2) { display: none; }
       .about-image { min-height: 330px; }
       .check-row, .cards, .comparison, .price-grid { grid-template-columns: 1fr; }
+      .developer-panel, .community-panel { grid-template-columns: 1fr; }
+      .waitlist-form { flex-direction: column; }
+      .waitlist-form .button { width: 100%; }
       .card { min-height: 0; }
       .plan { padding: 27px; }
       .footer-row { flex-direction: column; }
@@ -396,9 +460,11 @@
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav id="main-navigation">
         <a href="#about">About</a>
+        <a href="#developer">Developer</a>
         <a href="#features">Features</a>
         <a href="#comparison">Compare</a>
         <a href="#pricing">Pricing</a>
+        <a href="#community">Community</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a href="#launch" class="nav-cta">Coming Soon</a>
@@ -417,6 +483,12 @@
             <a class="button" href="#features">Explore features <span aria-hidden="true">→</span></a>
             <a class="button secondary" href="#desktop">See the desktop experience</a>
           </div>
+          <form class="waitlist-form" data-waitlist action="#" method="post">
+            <input type="email" name="email" autocomplete="email" placeholder="Enter your email address" aria-label="Email address" required>
+            <button class="button" type="submit">Join Waitlist</button>
+          </form>
+          <p class="form-note">Consent: By joining, you agree to receive ATLAS AI launch and product updates. Your email will only be used for those updates. Unsubscribe options should be provided in every email. This form needs a real email-service integration before submissions can be collected.</p>
+          <p class="form-status" aria-live="polite"></p>
           <div class="hero-meta">
             <span><i></i> English-first experience</span>
             <span><i></i> Permission-based controls</span>
@@ -465,6 +537,23 @@
             <span><i>✓</i> Voice interaction</span>
             <span><i>✓</i> Permission-based actions</span>
             <span><i>✓</i> Desktop-first vision</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="developer">
+      <div class="container">
+        <div class="developer-panel reveal">
+          <div>
+            <div class="kicker">About the project</div>
+            <h2>Who's Behind <span class="gradient">ATLAS?</span></h2>
+            <p>ATLAS AI is an independent project currently in development. The developer is building it as a focused, privacy-conscious personal AI assistant.</p>
+            <p>An introduction from the developer can be added here when they are ready to share more about the project and their background. No personal details are currently listed.</p>
+          </div>
+          <div class="developer-links">
+            <a class="profile-link" href="#" aria-disabled="true"><strong>GitHub profile</strong><span>Link coming soon — add the developer's real GitHub URL here.</span></a>
+            <div class="contact-placeholder"><strong>Professional contact</strong><span>Contact details will be added when available. Please do not send sensitive information.</span></div>
           </div>
         </div>
       </div>
@@ -541,9 +630,9 @@
           <article class="price-card"><h3>Free</h3><div class="amount">€0</div><p>Basic AI experience</p></article>
           <article class="price-card"><h3>Monthly</h3><div class="amount">€6</div><p>Per month · Premium</p></article>
           <article class="price-card featured"><h3>Yearly</h3><div class="amount">€40</div><p>Per year · Premium</p></article>
-          <article class="price-card"><h3>Lifetime</h3><div class="amount">€400</div><p>One-time · Premium</p></article>
+          <article class="price-card"><h3>Lifetime</h3><div class="amount">€250</div><p>One-time payment · Premium</p></article>
         </div>
-        <p class="price-disclaimer">Planned prices only. No purchases, subscriptions or payments are available today. All paid plans are planned to include the same Premium features.</p>
+        <p class="price-disclaimer">Planned prices only. No purchases, subscriptions or payments are available today. Lifetime is a one-time €250 payment for the planned Premium experience; it does not promise unlimited API usage or features that are not implemented. External AI API services may have separate usage costs. Local AI model support is planned, but availability and system requirements will be confirmed before launch.</p>
       </div>
     </section>
 
@@ -582,6 +671,39 @@
       </div>
     </section>
 
+    <section class="section" id="community">
+      <div class="container">
+        <div class="community-panel reveal">
+          <div>
+            <div class="kicker">Community & feedback</div>
+            <h2>Help Shape <span class="gradient">ATLAS</span></h2>
+            <p>Share ideas and help guide which planned capabilities should be developed next. A public community channel is not available yet.</p>
+            <div class="community-note">GitHub Discussions or Discord link: coming soon. Use the feature suggestion placeholder below until a real channel is connected.</div>
+          </div>
+          <div class="community-actions">
+            <a class="button" href="#developer">Suggest a Feature</a>
+            <a class="button secondary" href="#" aria-disabled="true">Community — Coming Soon</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bottom-waitlist">
+      <div class="container">
+        <div class="launch reveal">
+          <div class="kicker">Stay in the loop</div>
+          <h2>Join the <span class="gradient">Waitlist</span></h2>
+          <p>Be among the first to hear about ATLAS AI progress and launch updates.</p>
+          <form class="waitlist-form" data-waitlist action="#" method="post" style="margin-inline:auto">
+            <input type="email" name="email" autocomplete="email" placeholder="Enter your email address" aria-label="Email address" required>
+            <button class="button" type="submit">Join Waitlist</button>
+          </form>
+          <p class="form-note" style="margin-inline:auto">Consent: I agree to receive ATLAS AI launch and product updates. The email service is not connected yet, so submissions are not saved.</p>
+          <p class="form-status" aria-live="polite" style="margin-inline:auto"></p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="launch">
       <div class="container">
         <div class="launch reveal">
@@ -615,6 +737,14 @@
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
     }));
+
+    document.querySelectorAll('[data-waitlist]').forEach(form => {
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const status = form.parentElement.querySelector('.form-status');
+        status.textContent = 'Waitlist integration is not connected yet. Your email was not saved or submitted.';
+      });
+    });
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
